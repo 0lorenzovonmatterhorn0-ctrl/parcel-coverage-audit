@@ -52,7 +52,7 @@ var AuditOptions = []Opt{
 	{"checkpoint", String, "", "optional local checkpoint feed to validate against the next range"},
 	{"batch-size", Int, "280", "planned next batch size"},
 	{"plans", String, "", "optional public planning rows for observations"},
-	{"as-of", String, "", "ISO observation date, explicit for reproducibility"},
+	{"as-of", String, "", "ISO observation date required with -plans for the standalone report; otherwise ignored"},
 	{"clean-out", String, "", "write a separate normalized dataset here; never overwrites the input"},
 	{"previous", String, "", "optional previous public permit snapshot for comparison"},
 	{"json", Bool, "false", "emit the report as JSON"},
@@ -71,7 +71,7 @@ var Commands = []Command{
 		Options: AuditOptions,
 		Examples: [][2]string{
 			{"coverage-audit -json", "Print the coverage report as JSON."},
-			{"coverage-audit -clean-out clean.json -as-of 2026-11-02", "Write a normalized dataset with an explicit observation date."},
+			{"coverage-audit -plans plans.json -as-of 2026-11-02", "Report planner observations for the given date."},
 		},
 	},
 	{
