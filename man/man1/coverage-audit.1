@@ -25,7 +25,7 @@ planned next batch size (default: 280)
 optional public planning rows for observations
 .TP
 .B \-as\-of VALUE
-ISO observation date, explicit for reproducibility
+ISO observation date required with \-plans for the standalone report; otherwise ignored
 .TP
 .B \-clean\-out VALUE
 write a separate normalized dataset here; never overwrites the input
@@ -45,9 +45,9 @@ coverage\-audit \-json
 Print the coverage report as JSON.
 .RE
 .PP
-coverage\-audit \-clean\-out clean.json \-as\-of 2026\-11\-02
+coverage\-audit \-plans plans.json \-as\-of 2026\-11\-02
 .RS
-Write a normalized dataset with an explicit observation date.
+Report planner observations for the given date.
 .RE
 .SH EXIT STATUS
 .TP
